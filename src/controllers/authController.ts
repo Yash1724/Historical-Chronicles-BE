@@ -16,7 +16,6 @@ export const register = async (req: Request, res: Response) => {
     }
 
     const { username, name, email, password, role, profileImage, bio, phone, location, website, contactNumber, birthdate, address } = req.body;
-    console.log("🚀 ~ register ~ role:", role);
 
     const existingUser = await User.findOne({
       $or: [{ email }, { username }],

@@ -7,7 +7,7 @@ import {
   updateCategory, 
   deleteCategory 
 } from '../controllers/categoryController';
-import { authenticateToken, requireAdmin } from '../middleware/auth';
+import { authenticateToken, requireAdmin, requireAdminOrEditor } from '../middleware/auth';
 
 const router = express.Router();
 
@@ -32,8 +32,8 @@ router.get('/', getCategories);
 router.get('/:slug', getCategoryBySlug);
 
 // Protected routes (admin only)
-router.post('/', authenticateToken, requireAdmin, categoryValidation, createCategory);
-router.put('/:id', authenticateToken, requireAdmin, categoryValidation, updateCategory);
+router.post('/', authenticateToken, requireAdminOrEditor, categoryValidation, createCategory);
+router.put('/:id', authenticateToken, requireAdminOrEditor, categoryValidation, updateCategory);
 router.delete('/:id', authenticateToken, requireAdmin, deleteCategory);
 
 export default router;

@@ -37,6 +37,14 @@ export const requireAdmin = (req: AuthRequest, res: Response, next: NextFunction
   next();
 };
 
+export const requireAdminOrEditor = (req: AuthRequest, res: Response, next: NextFunction) => {
+  if (req.user?.role !== 'admin' && req.user?.role !== 'editor' ) {
+    return res.status(403).json({ message: 'Admin access required' });
+  }
+  next();
+};
+
+
 export const requireRole = (allowedRoles: string[]) => {
   return (req: AuthRequest, res: Response, next: NextFunction) => {
     if (!req.user || !allowedRoles.includes(req.user.role)) {
